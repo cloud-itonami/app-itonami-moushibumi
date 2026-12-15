@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-moushibumi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiMoushibumi",
+  "ontologySha256": "46001ebad9f26da7cc1d5196ff09b3c8b747da395956e68e0c6776e8a8834983",
+  "ontologyMetadataSha256": "ce04ec316f0c3a060a8c245818081088cbcd1e8942dbedb588fe952407e23fb8",
+  "sdkTreeSha256": "8bccd905205af3dc00c1d312309b84c0c502485c23ce0348c350a53d79ca2fe0",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "bb5e2432c388579003814e0a1dcd482491c4f6d257657b7faa4652566bce2f92"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ce6c7b884d78cca5b569d46ec1df87b303aeb23f62263c2b81878dfa7dd92c44"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "03e58c8e4ff9775e80c9631a0e8ab14787a1690a57c17dbd756590e0035b250d"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceStatusTrack.ts",
+      "sha256": "3a4979f0cfa488e69935a744210573ca362a83233927b24fe34f146eead4d2d9"
+    },
+    {
+      "path": "sdk/ontology/actions/closeParticipationSession.ts",
+      "sha256": "171bca5d330b6192ec84d9895333d7add5f076dd4e68366b78748b90fdf7adfa"
+    },
+    {
+      "path": "sdk/ontology/actions/computeParticipationMatch.ts",
+      "sha256": "8fd59ae7f25ecd672691d061879a9e654ec66d98a8960edbf12ace56a9367fc4"
+    },
+    {
+      "path": "sdk/ontology/actions/createVoiceDraft.ts",
+      "sha256": "9fa2b1c3353dd031e55ae274810dd9872c96a1e9b4c1c90d0ec2b37e4691f35f"
+    },
+    {
+      "path": "sdk/ontology/actions/openParticipationSession.ts",
+      "sha256": "b0909f2447ee60b325df68f6a8ed921eb2ee7cb1851cf3af7d2948083a90bd16"
+    },
+    {
+      "path": "sdk/ontology/actions/submitVoiceDraft.ts",
+      "sha256": "cffec953d96d07d3dfe384859cec3a61c2d335e49417fc392ef60d6e85aa6a52"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "6b1c1d6fd3adba48f5b9252c4df9dc9e26aaa7af6a0436e27989446718d440c5"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "63535e7169731127a5f5aee4354045e585bc19e7b95b2efcda0b60c55310b98e"
+    },
+    {
+      "path": "sdk/ontology/objects/ParticipationMatch.ts",
+      "sha256": "aa2c311fc69590f409275c234f34d9cfabb4aa2eefe9aac7f62308f555e6116b"
+    },
+    {
+      "path": "sdk/ontology/objects/ParticipationSession.ts",
+      "sha256": "6cc4c6c6c7c54fe8f5011478a27a4203a26ac0e7bab10a9032104862440433d1"
+    },
+    {
+      "path": "sdk/ontology/objects/ParticipationTarget.ts",
+      "sha256": "f6a075beb5f1d0c5d5426375e6785d3bc939e8c08b2c729ebc5423039625d511"
+    },
+    {
+      "path": "sdk/ontology/objects/StatusTrack.ts",
+      "sha256": "4e8e13344e90751703331d48376bdeeef44115db549e8168eec13263cc0b9fe6"
+    },
+    {
+      "path": "sdk/ontology/objects/SubmissionRecord.ts",
+      "sha256": "ffcf33092ade8d8c3d546267d1157b6fff1261aae63fb0a112213975d2cc6b54"
+    },
+    {
+      "path": "sdk/ontology/objects/VoiceDraft.ts",
+      "sha256": "b7e2d9925c0eab212e897d8d57fcbcc0a87a63a85f2563d8d8b7c200e933a7b9"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
