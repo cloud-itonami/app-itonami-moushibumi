@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-moushibumi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.moushibumicivicparticipation.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-moushibumi")
+  (:iri-base "https://itonami.cloud/ns/moushibumi-civic-participation#")
+
+  (class :moushibumi-civic-participation/VoiceDraft
+    (:extends [:kotoba/Resource])
+    (:implements [:moushibumi-civic-participation/DomainGovernedArtifact])
+    (:primary-key :moushibumi-civic-participation/entityId)
+    (:required [:moushibumi-civic-participation/entityId :moushibumi-civic-participation/draftTitle :moushibumi-civic-participation/draftBody :moushibumi-civic-participation/targetAssembly :moushibumi-civic-participation/draftStatus :moushibumi-civic-participation/isConsentGranted])
+    (:invariant "A ParticipationSession must have an active consentScope before any VoiceDraft or SubmissionRecord can be created under it; consent revocatio")
+    (:meaning "governance"))
+
+  (class :moushibumi-civic-participation/SubmissionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:moushibumi-civic-participation/DomainGovernedArtifact])
+    (:primary-key :moushibumi-civic-participation/entityId)
+    (:required [:moushibumi-civic-participation/entityId :moushibumi-civic-participation/submissionId :moushibumi-civic-participation/sourceDraftId :moushibumi-civic-participation/submittedAt :moushibumi-civic-participation/acknowledgmentReceived :moushibumi-civic-participation/introducingMemberId :moushibumi-civic-participation/submissionChannel])
+    (:invariant "Election-info ParticipationSessions must never produce content that endorses, ranks, or solicits votes; the channel type 'election-info' res")
+    (:meaning "policy"))
+
+  (class :moushibumi-civic-participation/ParticipationSession
+    (:extends [:kotoba/Resource])
+    (:implements [:moushibumi-civic-participation/DomainGovernedArtifact])
+    (:primary-key :moushibumi-civic-participation/entityId)
+    (:required [:moushibumi-civic-participation/entityId :moushibumi-civic-participation/sessionId :moushibumi-civic-participation/memberDid :moushibumi-civic-participation/sessionChannel :moushibumi-civic-participation/consentScope :moushibumi-civic-participation/isActive :moushibumi-civic-participation/startedAt])
+    (:invariant "A SubmissionRecord's StatusTrack must follow the defined transition graph (received → under-review → deliberating → adopted|rejected); no tr")
+    (:meaning "lifecycle"))
+
+  (class :moushibumi-civic-participation/ParticipationTarget
+    (:extends [:kotoba/Resource])
+    (:implements [:moushibumi-civic-participation/DomainGovernedArtifact])
+    (:primary-key :moushibumi-civic-participation/entityId)
+    (:required [:moushibumi-civic-participation/entityId :moushibumi-civic-participation/targetId :moushibumi-civic-participation/targetName :moushibumi-civic-participation/jurisdictionLevel :moushibumi-civic-participation/acceptsPetitions :moushibumi-civic-participation/requiresIntroducingMember :moushibumi-civic-participation/electionCycleDate])
+    (:invariant "When a ParticipationTarget requires introducingMember, a SubmissionRecord cannot be created unless a valid introducingMemberId is present an")
+    (:meaning "eligibility"))
+
+  (class :moushibumi-civic-participation/StatusTrack
+    (:extends [:kotoba/Resource])
+    (:implements [:moushibumi-civic-participation/DomainGovernedArtifact])
+    (:primary-key :moushibumi-civic-participation/entityId)
+    (:required [:moushibumi-civic-participation/entityId :moushibumi-civic-participation/trackId :moushibumi-civic-participation/linkedSubmissionId :moushibumi-civic-participation/currentState :moushibumi-civic-participation/previousState :moushibumi-civic-participation/transitionCount :moushibumi-civic-participation/lastTransitionAt])
+    (:invariant "Every ParticipationSession.memberDid must resolve to a valid DID document; actions targeting VoiceDraft or SubmissionRecord must verify the")
+    (:meaning "identity"))
+
+  (class :moushibumi-civic-participation/ParticipationMatch
+    (:extends [:kotoba/Resource])
+    (:implements [:moushibumi-civic-participation/DomainGovernedArtifact])
+    (:primary-key :moushibumi-civic-participation/entityId)
+    (:required [:moushibumi-civic-participation/entityId :moushibumi-civic-participation/matchId :moushibumi-civic-participation/sessionId :moushibumi-civic-participation/targetId :moushibumi-civic-participation/matchScore :moushibumi-civic-participation/isEligible :moushibumi-civic-participation/matchedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A matching record that associates a member's participation session with an eligible participation target based on jurisdiction, consent scope, and channel rules."))
+
+  (relation :moushibumi-civic-participation/draftOriginatesSubmission
+    (:from :moushibumi-civic-participation/VoiceDraft)
+    (:to :moushibumi-civic-participation/SubmissionRecord)
+    (:foreign-key :moushibumi-civic-participation/entityId))
+
+  (relation :moushibumi-civic-participation/sessionTargetsParticipation
+    (:from :moushibumi-civic-participation/ParticipationSession)
+    (:to :moushibumi-civic-participation/ParticipationTarget)
+    (:foreign-key :moushibumi-civic-participation/entityId))
+
+  (relation :moushibumi-civic-participation/submissionTrackedByStatus
+    (:from :moushibumi-civic-participation/SubmissionRecord)
+    (:to :moushibumi-civic-participation/StatusTrack)
+    (:foreign-key :moushibumi-civic-participation/entityId))
+
+  (relation :moushibumi-civic-participation/sessionMatchedToTarget
+    (:from :moushibumi-civic-participation/ParticipationSession)
+    (:to :moushibumi-civic-participation/ParticipationMatch)
+    (:foreign-key :moushibumi-civic-participation/entityId))
+
+  (relation :moushibumi-civic-participation/matchReferencesTarget
+    (:from :moushibumi-civic-participation/ParticipationMatch)
+    (:to :moushibumi-civic-participation/ParticipationTarget)
+    (:foreign-key :moushibumi-civic-participation/entityId))
+
+  (action :moushibumi-civic-participation/create-voice-draft
+    (:target :moushibumi-civic-participation/VoiceDraft)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a new petition or memorial draft under an active ParticipationSession, enforcing consent-scope validation before creation."))
+
+  (action :moushibumi-civic-participation/submit-voice-draft
+    (:target :moushibumi-civic-participation/VoiceDraft)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a VoiceDraft from 'ready' to 'submitted' state, creating the corresponding SubmissionRecord and verifying introducing-member requirements."))
+
+  (action :moushibumi-civic-participation/open-participation-session
+    (:target :moushibumi-civic-participation/ParticipationSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Begin a new participation session for a member, binding consent scope and channel type before any draft or submission activity."))
+
+  (action :moushibumi-civic-participation/advance-status-track
+    (:target :moushibumi-civic-participation/StatusTrack)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a state-machine transition on a StatusTrack, enforcing valid transition paths and incrementing the transition counter."))
+
+  (action :moushibumi-civic-participation/compute-participation-match
+    (:target :moushibumi-civic-participation/ParticipationMatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluate eligibility and compatibility between a ParticipationSession and a ParticipationTarget, producing a match record with score and eligibility flag."))
+
+  (action :moushibumi-civic-participation/close-participation-session
+    (:target :moushibumi-civic-participation/ParticipationSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "End an active ParticipationSession, revoking consent scope and preventing further draft or submission actions under this session."))
+
+)
