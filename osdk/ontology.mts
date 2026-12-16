@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,60 +34,101 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-moushibumi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objVoiceDraft = defineObject({
   apiName: "VoiceDraft",
-  displayName: "Voice Draft (声草稿)",
-  pluralDisplayName: "Voice Draft (声草稿)s",
-  description: "A citizen-authored draft of a petition (請願書) or memorial (陳情) prepared for submission to a legislative body.",
+  displayName: "申文草稿",
+  pluralDisplayName: "申文草稿s",
+  description: "A citizen-authored draft of a petition or comment intended for submission to a governance body.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,13 +136,15 @@ export const objVoiceDraft = defineObject({
     entityId: str(),
     draftTitle: str(),
     draftBody: str(),
-    targetAssembly: str(),
     draftStatus: str(),
     isConsentGranted: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -106,24 +152,26 @@ export const objVoiceDraft = defineObject({
 
 export const objSubmissionRecord = defineObject({
   apiName: "SubmissionRecord",
-  displayName: "Submission Record (提出記録)",
-  pluralDisplayName: "Submission Record (提出記録)s",
-  description: "An immutable record of a formally submitted petition or memorial, including submission metadata and acknowledgment tracking.",
+  displayName: "提出記録",
+  pluralDisplayName: "提出記録s",
+  description: "An immutable record of a voice draft that has been formally submitted to a governance organ.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     submissionId: str(),
-    sourceDraftId: str(),
     submittedAt: ts(),
-    acknowledgmentReceived: bool(),
-    introducingMemberId: str(),
-    submissionChannel: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    targetOrgan: str(),
+    acknowledgmentCode: str(),
+    isAcknowledged: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,24 +179,27 @@ export const objSubmissionRecord = defineObject({
 
 export const objParticipationSession = defineObject({
   apiName: "ParticipationSession",
-  displayName: "Participation Session (参加セッション)",
-  pluralDisplayName: "Participation Session (参加セッション)s",
-  description: "A bounded session in which a consenting member engages with a participation channel, tracking session lifecycle and consent state.",
+  displayName: "参加セッション",
+  pluralDisplayName: "参加セッションs",
+  description: "A time-bounded session in which a citizen participates in a governance process such as public comment or deliberation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    sessionId: str(),
-    memberDid: str(),
-    sessionChannel: str(),
-    consentScope: str(),
+    sessionName: str(),
+    sessionType: str(),
+    opensAt: ts(),
+    closesAt: ts(),
     isActive: bool(),
-    startedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    participantCapacity: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,49 +207,25 @@ export const objParticipationSession = defineObject({
 
 export const objParticipationTarget = defineObject({
   apiName: "ParticipationTarget",
-  displayName: "Participation Target (参加対象)",
-  pluralDisplayName: "Participation Target (参加対象)s",
-  description: "A governance organ or electoral body that a participation session targets, with metadata about its jurisdiction and participation rules.",
+  displayName: "参加対象",
+  pluralDisplayName: "参加対象s",
+  description: "A governance organ or process that citizens may participate in through moushibumi.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    targetId: str(),
     targetName: str(),
-    jurisdictionLevel: str(),
-    acceptsPetitions: bool(),
-    requiresIntroducingMember: bool(),
-    electionCycleDate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objStatusTrack = defineObject({
-  apiName: "StatusTrack",
-  displayName: "Status Track (状況追跡)",
-  pluralDisplayName: "Status Track (状況追跡)s",
-  description: "A tracking record that monitors the lifecycle state of a submission through the governance pipeline, emitting state-machine transitions.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    trackId: str(),
-    linkedSubmissionId: str(),
-    currentState: str(),
-    previousState: str(),
-    transitionCount: int(),
-    lastTransitionAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    targetJurisdiction: str(),
+    isAcceptingSubmissions: bool(),
+    registrationDeadline: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -206,77 +233,81 @@ export const objStatusTrack = defineObject({
 
 export const objParticipationMatch = defineObject({
   apiName: "ParticipationMatch",
-  displayName: "Participation Match (参加適合)",
-  pluralDisplayName: "Participation Match (参加適合)s",
-  description: "A matching record that associates a member's participation session with an eligible participation target based on jurisdiction, consent scope, and channel rules.",
+  displayName: "参加マッチ",
+  pluralDisplayName: "参加マッチs",
+  description: "A computed association between a citizen's voice draft and a suitable participation target or session.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    matchId: str(),
-    sessionId: str(),
-    targetId: str(),
     matchScore: dbl(),
-    isEligible: bool(),
-    matchedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    matchReason: str(),
+    computedAt: ts(),
+    isActionable: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkDraftOriginatesSubmission = defineLink({
-  apiName: "draftOriginatesSubmission",
+export const objStatusTrack = defineObject({
+  apiName: "StatusTrack",
+  displayName: "状況追跡",
+  pluralDisplayName: "状況追跡s",
+  description: "A tracking record that monitors the lifecycle state of a submission from draft through acknowledgment and beyond.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    currentStage: str(),
+    lastTransitionAt: ts(),
+    transitionCount: int(),
+    isTerminal: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkVoiceDraftSubmittedAs = defineLink({
+  apiName: "voiceDraftSubmittedAs",
   one: {
     object: objVoiceDraft,
     metadata: {
-      apiName: "submissions",
-      displayName: "submissions",
-      pluralDisplayName: "submissions",
+      apiName: "submissionRecords",
+      displayName: "submissionRecords",
+      pluralDisplayName: "submissionRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSubmissionRecord,
     metadata: {
-      apiName: "originatingDraft",
-      displayName: "originatingDraft",
-      pluralDisplayName: "originatingDraft",
+      apiName: "sourceDraft",
+      displayName: "sourceDraft",
+      pluralDisplayName: "sourceDraft",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSessionTargetsParticipation = defineLink({
-  apiName: "sessionTargetsParticipation",
-  one: {
-    object: objParticipationSession,
-    metadata: {
-      apiName: "targets",
-      displayName: "targets",
-      pluralDisplayName: "targets",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objParticipationTarget,
-    metadata: {
-      apiName: "sessions",
-      displayName: "sessions",
-      pluralDisplayName: "sessions",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkSubmissionTrackedByStatus = defineLink({
-  apiName: "submissionTrackedByStatus",
+export const linkSubmissionTrackedBy = defineLink({
+  apiName: "submissionTrackedBy",
   one: {
     object: objSubmissionRecord,
     metadata: {
@@ -298,63 +329,132 @@ export const linkSubmissionTrackedByStatus = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSessionMatchedToTarget = defineLink({
-  apiName: "sessionMatchedToTarget",
+export const linkParticipationSessionTargets = defineLink({
+  apiName: "participationSessionTargets",
   one: {
     object: objParticipationSession,
     metadata: {
-      apiName: "matches",
-      displayName: "matches",
-      pluralDisplayName: "matches",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objParticipationMatch,
-    metadata: {
-      apiName: "matchedSession",
-      displayName: "matchedSession",
-      pluralDisplayName: "matchedSession",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkMatchReferencesTarget = defineLink({
-  apiName: "matchReferencesTarget",
-  one: {
-    object: objParticipationMatch,
-    metadata: {
-      apiName: "targets",
-      displayName: "targets",
-      pluralDisplayName: "targets",
+      apiName: "participationTargets",
+      displayName: "participationTargets",
+      pluralDisplayName: "participationTargets",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objParticipationTarget,
     metadata: {
-      apiName: "matches",
-      displayName: "matches",
-      pluralDisplayName: "matches",
+      apiName: "hostingSession",
+      displayName: "hostingSession",
+      pluralDisplayName: "hostingSession",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkParticipationMatchLinks = defineLink({
+  apiName: "participationMatchLinks",
+  one: {
+    object: objParticipationMatch,
+    metadata: {
+      apiName: "matchedTargets",
+      displayName: "matchedTargets",
+      pluralDisplayName: "matchedTargets",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objParticipationTarget,
+    metadata: {
+      apiName: "matchSource",
+      displayName: "matchSource",
+      pluralDisplayName: "matchSource",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkParticipationMatchForDraft = defineLink({
+  apiName: "participationMatchForDraft",
+  one: {
+    object: objParticipationMatch,
+    metadata: {
+      apiName: "matchedDrafts",
+      displayName: "matchedDrafts",
+      pluralDisplayName: "matchedDrafts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVoiceDraft,
+    metadata: {
+      apiName: "matchSource",
+      displayName: "matchSource",
+      pluralDisplayName: "matchSource",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "moushibumiCivicParticipationToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "moushibumiCivicParticipationGovernedRecords",
+      displayName: "moushibumiCivicParticipationGovernedRecords",
+      pluralDisplayName: "moushibumiCivicParticipationGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVoiceDraft,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "moushibumiCivicParticipationToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "moushibumiCivicParticipationDomainItems",
+      displayName: "moushibumiCivicParticipationDomainItems",
+      pluralDisplayName: "moushibumiCivicParticipationDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVoiceDraft,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionCreateVoiceDraft = defineCreateObjectAction({
   objectType: objVoiceDraft,
   apiName: "create-voice-draft",
   displayName: "Create Voice Draft",
-  description: "Initiate a new petition or memorial draft under an active ParticipationSession, enforcing consent-scope validation before creation.",
+  description: "Creates a new voice draft for a citizen to compose their petition or comment.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     draftTitle: reqStr(),
     draftBody: reqStr(),
-    targetAssembly: reqStr(),
+    draftStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -367,13 +467,13 @@ export const actionSubmitVoiceDraft = defineCreateObjectAction({
   objectType: objVoiceDraft,
   apiName: "submit-voice-draft",
   displayName: "Submit Voice Draft",
-  description: "Transition a VoiceDraft from 'ready' to 'submitted' state, creating the corresponding SubmissionRecord and verifying introducing-member requirements.",
+  description: "Transitions a voice draft from DRAFT to SUBMITTED state and creates the associated submission record.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     draftTitle: reqStr(),
     draftBody: reqStr(),
-    targetAssembly: reqStr(),
+    draftStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -386,51 +486,13 @@ export const actionOpenParticipationSession = defineCreateObjectAction({
   objectType: objParticipationSession,
   apiName: "open-participation-session",
   displayName: "Open Participation Session",
-  description: "Begin a new participation session for a member, binding consent scope and channel type before any draft or submission activity.",
+  description: "Opens a participation session for citizen engagement with a governance target.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sessionId: reqStr(),
-    memberDid: reqStr(),
-    sessionChannel: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionAdvanceStatusTrack = defineCreateObjectAction({
-  objectType: objStatusTrack,
-  apiName: "advance-status-track",
-  displayName: "Advance Status Track",
-  description: "Record a state-machine transition on a StatusTrack, enforcing valid transition paths and incrementing the transition counter.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    trackId: reqStr(),
-    linkedSubmissionId: reqStr(),
-    currentState: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionComputeParticipationMatch = defineCreateObjectAction({
-  objectType: objParticipationMatch,
-  apiName: "compute-participation-match",
-  displayName: "Compute Participation Match",
-  description: "Evaluate eligibility and compatibility between a ParticipationSession and a ParticipationTarget, producing a match record with score and eligibility flag.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    matchId: reqStr(),
-    sessionId: reqStr(),
-    targetId: reqStr(),
+    sessionName: reqStr(),
+    sessionType: reqStr(),
+    opensAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -443,13 +505,51 @@ export const actionCloseParticipationSession = defineCreateObjectAction({
   objectType: objParticipationSession,
   apiName: "close-participation-session",
   displayName: "Close Participation Session",
-  description: "End an active ParticipationSession, revoking consent scope and preventing further draft or submission actions under this session.",
+  description: "Closes an active participation session, preventing further submissions.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sessionId: reqStr(),
-    memberDid: reqStr(),
-    sessionChannel: reqStr(),
+    sessionName: reqStr(),
+    sessionType: reqStr(),
+    opensAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionComputeParticipationMatch = defineCreateObjectAction({
+  objectType: objParticipationMatch,
+  apiName: "compute-participation-match",
+  displayName: "Compute Participation Match",
+  description: "Computes a relevance match between a voice draft and eligible participation targets.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    matchScore: reqDbl(),
+    matchReason: reqStr(),
+    computedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionAdvanceStatusTrack = defineCreateObjectAction({
+  objectType: objStatusTrack,
+  apiName: "advance-status-track",
+  displayName: "Advance Status Track",
+  description: "Advances the status track to the next lifecycle stage for a tracked submission.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    currentStage: reqStr(),
+    lastTransitionAt: reqTs(),
+    transitionCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -18,32 +18,33 @@ import type {
 
 export namespace ParticipationTarget {
   export type PropertyKeys =
-    | 'acceptsPetitions'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'electionCycleDate'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jurisdictionLevel'
-    | 'requiresIntroducingMember'
-    | 'targetId'
+    | 'isAcceptingSubmissions'
+    | 'ontologyVerificationState'
+    | 'registrationDeadline'
+    | 'repositoryAnchorId'
+    | 'targetJurisdiction'
     | 'targetName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly matches: $SingleLinkAccessor<ParticipationMatch>;
-    readonly sessions: $SingleLinkAccessor<ParticipationSession>;
+    readonly hostingSession: $SingleLinkAccessor<ParticipationSession>;
+    readonly matchSource: $SingleLinkAccessor<ParticipationMatch>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AcceptsPetitions'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly acceptsPetitions: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +57,6 @@ export namespace ParticipationTarget {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ElectionCycleDate'
-     */
-    readonly electionCycleDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -83,21 +78,33 @@ export namespace ParticipationTarget {
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionLevel'
+     *   display name: 'IsAcceptingSubmissions'
      */
-    readonly jurisdictionLevel: $PropType['string'] | undefined;
+    readonly isAcceptingSubmissions: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresIntroducingMember'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requiresIntroducingMember: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetId'
+     *   display name: 'RegistrationDeadline'
      */
-    readonly targetId: $PropType['string'] | undefined;
+    readonly registrationDeadline: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetJurisdiction'
+     */
+    readonly targetJurisdiction: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,8 +153,8 @@ export interface ParticipationTarget extends $ObjectTypeDefinition {
     strictProps: ParticipationTarget.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ParticipationTarget';
-    description: 'A governance organ or electoral body that a participation session targets, with metadata about its jurisdiction and participation rules.';
-    displayName: 'Participation Target (参加対象)';
+    description: 'A governance organ or process that citizens may participate in through moushibumi.';
+    displayName: '参加対象';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,14 +162,14 @@ export interface ParticipationTarget extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      matches: $ObjectMetadata.Link<ParticipationMatch, false>;
-      sessions: $ObjectMetadata.Link<ParticipationSession, false>;
+      hostingSession: $ObjectMetadata.Link<ParticipationSession, false>;
+      matchSource: $ObjectMetadata.Link<ParticipationMatch, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,9 +178,9 @@ export interface ParticipationTarget extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AcceptsPetitions'
+       *   display name: 'CanonicalTargetId'
        */
-      acceptsPetitions: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,12 +193,6 @@ export interface ParticipationTarget extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ElectionCycleDate'
-       */
-      electionCycleDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,21 +214,33 @@ export interface ParticipationTarget extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionLevel'
+       *   display name: 'IsAcceptingSubmissions'
        */
-      jurisdictionLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      isAcceptingSubmissions: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresIntroducingMember'
+       *   display name: 'OntologyVerificationState'
        */
-      requiresIntroducingMember: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetId'
+       *   display name: 'RegistrationDeadline'
        */
-      targetId: $PropertyDef<'string', 'nullable', 'single'>;
+      registrationDeadline: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetJurisdiction'
+       */
+      targetJurisdiction: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

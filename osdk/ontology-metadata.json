@@ -2,7 +2,7 @@
   "actionTypes": {
     "advance-status-track": {
       "apiName": "advance-status-track",
-      "description": "Record a state-machine transition on a StatusTrack, enforcing valid transition paths and incrementing the transition counter.",
+      "description": "Advances the status track to the next lifecycle stage for a tracked submission.",
       "displayName": "Advance Status Track",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -20,12 +29,12 @@
           "required": true,
           "typeClasses": []
         },
-        "currentState": {
+        "currentStage": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CurrentState",
+          "displayName": "CurrentStage",
           "required": true,
           "typeClasses": []
         },
@@ -109,40 +118,40 @@
             }
           }
         },
+        "isTerminal": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsTerminal",
+          "required": false,
+          "typeClasses": []
+        },
         "lastTransitionAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "LastTransitionAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "linkedSubmissionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "LinkedSubmissionId",
           "required": true,
           "typeClasses": []
         },
-        "previousState": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PreviousState",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "trackId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TrackId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "transitionCount": {
@@ -151,7 +160,7 @@
           },
           "description": "",
           "displayName": "TransitionCount",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -178,7 +187,7 @@
     },
     "close-participation-session": {
       "apiName": "close-participation-session",
-      "description": "End an active ParticipationSession, revoking consent scope and preventing further draft or submission actions under this session.",
+      "description": "Closes an active participation session, preventing further submissions.",
       "displayName": "Close Participation Session",
       "operations": [
         {
@@ -187,12 +196,21 @@
         }
       ],
       "parameters": {
-        "consentScope": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ConsentScope",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "closesAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ClosesAt",
           "required": false,
           "typeClasses": []
         },
@@ -294,40 +312,58 @@
           "required": false,
           "typeClasses": []
         },
-        "memberDid": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MemberDid",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "sessionChannel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SessionChannel",
-          "required": true,
-          "typeClasses": []
-        },
-        "sessionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SessionId",
-          "required": true,
-          "typeClasses": []
-        },
-        "startedAt": {
+        "opensAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartedAt",
+          "displayName": "OpensAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "participantCapacity": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ParticipantCapacity",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionName",
+          "required": true,
+          "typeClasses": []
+        },
+        "sessionType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionType",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -354,7 +390,7 @@
     },
     "compute-participation-match": {
       "apiName": "compute-participation-match",
-      "description": "Evaluate eligibility and compatibility between a ParticipationSession and a ParticipationTarget, producing a match record with score and eligibility flag.",
+      "description": "Computes a relevance match between a voice draft and eligible participation targets.",
       "displayName": "Compute Participation Match",
       "operations": [
         {
@@ -363,6 +399,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "computedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ComputedAt",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -452,21 +506,21 @@
             }
           }
         },
-        "isEligible": {
+        "isActionable": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsEligible",
+          "displayName": "IsActionable",
           "required": false,
           "typeClasses": []
         },
-        "matchId": {
+        "matchReason": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MatchId",
+          "displayName": "MatchReason",
           "required": true,
           "typeClasses": []
         },
@@ -476,34 +530,25 @@
           },
           "description": "",
           "displayName": "MatchScore",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "matchedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "MatchedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "sessionId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SessionId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "targetId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -530,7 +575,7 @@
     },
     "create-voice-draft": {
       "apiName": "create-voice-draft",
-      "description": "Initiate a new petition or memorial draft under an active ParticipationSession, enforcing consent-scope validation before creation.",
+      "description": "Creates a new voice draft for a citizen to compose their petition or comment.",
       "displayName": "Create Voice Draft",
       "operations": [
         {
@@ -539,6 +584,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -563,7 +617,7 @@
           },
           "description": "",
           "displayName": "DraftStatus",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "draftTitle": {
@@ -664,13 +718,22 @@
           "required": false,
           "typeClasses": []
         },
-        "targetAssembly": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetAssembly",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -697,7 +760,7 @@
     },
     "open-participation-session": {
       "apiName": "open-participation-session",
-      "description": "Begin a new participation session for a member, binding consent scope and channel type before any draft or submission activity.",
+      "description": "Opens a participation session for citizen engagement with a governance target.",
       "displayName": "Open Participation Session",
       "operations": [
         {
@@ -706,12 +769,21 @@
         }
       ],
       "parameters": {
-        "consentScope": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ConsentScope",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "closesAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ClosesAt",
           "required": false,
           "typeClasses": []
         },
@@ -813,40 +885,58 @@
           "required": false,
           "typeClasses": []
         },
-        "memberDid": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MemberDid",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "sessionChannel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SessionChannel",
-          "required": true,
-          "typeClasses": []
-        },
-        "sessionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SessionId",
-          "required": true,
-          "typeClasses": []
-        },
-        "startedAt": {
+        "opensAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartedAt",
+          "displayName": "OpensAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "participantCapacity": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ParticipantCapacity",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionName",
+          "required": true,
+          "typeClasses": []
+        },
+        "sessionType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionType",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -873,7 +963,7 @@
     },
     "submit-voice-draft": {
       "apiName": "submit-voice-draft",
-      "description": "Transition a VoiceDraft from 'ready' to 'submitted' state, creating the corresponding SubmissionRecord and verifying introducing-member requirements.",
+      "description": "Transitions a voice draft from DRAFT to SUBMITTED state and creates the associated submission record.",
       "displayName": "Submit Voice Draft",
       "operations": [
         {
@@ -882,6 +972,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -906,7 +1005,7 @@
           },
           "description": "",
           "displayName": "DraftStatus",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "draftTitle": {
@@ -1007,13 +1106,22 @@
           "required": false,
           "typeClasses": []
         },
-        "targetAssembly": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetAssembly",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -1041,117 +1149,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-moushibumi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ParticipationMatch": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1160,20 +1260,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "matchedSession",
-          "cardinality": "ONE",
-          "displayName": "matchedSession",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ParticipationSession.session-matched-to-target.ParticipationMatch",
-          "objectTypeApiName": "ParticipationSession",
+          "apiName": "matchedTargets",
+          "cardinality": "MANY",
+          "displayName": "matchedTargets",
+          "linkTypeRid": "ri.ParticipationMatch.participation-match-links.ParticipationTarget",
+          "objectTypeApiName": "ParticipationTarget",
           "status": "ACTIVE"
         },
         {
-          "apiName": "targets",
+          "apiName": "matchedDrafts",
           "cardinality": "MANY",
-          "displayName": "targets",
-          "linkTypeRid": "ri.ParticipationMatch.match-references-target.ParticipationTarget",
-          "objectTypeApiName": "ParticipationTarget",
+          "displayName": "matchedDrafts",
+          "linkTypeRid": "ri.ParticipationMatch.participation-match-for-draft.VoiceDraft",
+          "objectTypeApiName": "VoiceDraft",
           "status": "ACTIVE"
         }
       ],
@@ -1181,8 +1280,8 @@
         "aliases": [],
         "apiName": "ParticipationMatch",
         "datasources": [],
-        "description": "A matching record that associates a member's participation session with an eligible participation target based on jurisdiction, consent scope, and channel rules.",
-        "displayName": "Participation Match (参加適合)",
+        "description": "A computed association between a citizen's voice draft and a suitable participation target or session.",
+        "displayName": "参加マッチ",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1191,6 +1290,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ParticipationMatch.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "computedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ComputedAt",
+            "rid": "ri.ParticipationMatch.computedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1251,24 +1374,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEligible": {
+          "isActionable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEligible",
-            "rid": "ri.ParticipationMatch.isEligible",
+            "displayName": "IsActionable",
+            "rid": "ri.ParticipationMatch.isActionable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "matchId": {
+          "matchReason": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MatchId",
-            "rid": "ri.ParticipationMatch.matchId",
+            "displayName": "MatchReason",
+            "rid": "ri.ParticipationMatch.matchReason",
             "status": {
               "type": "active"
             },
@@ -1287,36 +1410,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "matchedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "MatchedAt",
-            "rid": "ri.ParticipationMatch.matchedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ParticipationMatch.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SessionId",
-            "rid": "ri.ParticipationMatch.sessionId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TargetId",
-            "rid": "ri.ParticipationMatch.targetId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ParticipationMatch.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1357,7 +1468,7 @@
     "ParticipationSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1366,19 +1477,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "targets",
+          "apiName": "participationTargets",
           "cardinality": "MANY",
-          "displayName": "targets",
-          "linkTypeRid": "ri.ParticipationSession.session-targets-participation.ParticipationTarget",
+          "displayName": "participationTargets",
+          "linkTypeRid": "ri.ParticipationSession.participation-session-targets.ParticipationTarget",
           "objectTypeApiName": "ParticipationTarget",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "matches",
-          "cardinality": "MANY",
-          "displayName": "matches",
-          "linkTypeRid": "ri.ParticipationSession.session-matched-to-target.ParticipationMatch",
-          "objectTypeApiName": "ParticipationMatch",
           "status": "ACTIVE"
         }
       ],
@@ -1386,8 +1489,8 @@
         "aliases": [],
         "apiName": "ParticipationSession",
         "datasources": [],
-        "description": "A bounded session in which a consenting member engages with a participation channel, tracking session lifecycle and consent state.",
-        "displayName": "Participation Session (参加セッション)",
+        "description": "A time-bounded session in which a citizen participates in a governance process such as public comment or deliberation.",
+        "displayName": "参加セッション",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1396,12 +1499,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "consentScope": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ConsentScope",
-            "rid": "ri.ParticipationSession.consentScope",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ParticipationSession.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "closesAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ClosesAt",
+            "rid": "ri.ParticipationSession.closesAt",
             "status": {
               "type": "active"
             },
@@ -1480,48 +1595,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "memberDid": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MemberDid",
-            "rid": "ri.ParticipationSession.memberDid",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ParticipationSession.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionChannel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SessionChannel",
-            "rid": "ri.ParticipationSession.sessionChannel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sessionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SessionId",
-            "rid": "ri.ParticipationSession.sessionId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "startedAt": {
+          "opensAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "StartedAt",
-            "rid": "ri.ParticipationSession.startedAt",
+            "displayName": "OpensAt",
+            "rid": "ri.ParticipationSession.opensAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "participantCapacity": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ParticipantCapacity",
+            "rid": "ri.ParticipationSession.participantCapacity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ParticipationSession.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionName",
+            "rid": "ri.ParticipationSession.sessionName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionType",
+            "rid": "ri.ParticipationSession.sessionType",
             "status": {
               "type": "active"
             },
@@ -1562,7 +1701,7 @@
     "ParticipationTarget": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1571,20 +1710,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "sessions",
+          "apiName": "hostingSession",
           "cardinality": "ONE",
-          "displayName": "sessions",
+          "displayName": "hostingSession",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ParticipationSession.session-targets-participation.ParticipationTarget",
+          "linkTypeRid": "ri.ParticipationSession.participation-session-targets.ParticipationTarget",
           "objectTypeApiName": "ParticipationSession",
           "status": "ACTIVE"
         },
         {
-          "apiName": "matches",
+          "apiName": "matchSource",
           "cardinality": "ONE",
-          "displayName": "matches",
+          "displayName": "matchSource",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ParticipationMatch.match-references-target.ParticipationTarget",
+          "linkTypeRid": "ri.ParticipationMatch.participation-match-links.ParticipationTarget",
           "objectTypeApiName": "ParticipationMatch",
           "status": "ACTIVE"
         }
@@ -1593,8 +1732,8 @@
         "aliases": [],
         "apiName": "ParticipationTarget",
         "datasources": [],
-        "description": "A governance organ or electoral body that a participation session targets, with metadata about its jurisdiction and participation rules.",
-        "displayName": "Participation Target (参加対象)",
+        "description": "A governance organ or process that citizens may participate in through moushibumi.",
+        "displayName": "参加対象",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1603,12 +1742,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "acceptsPetitions": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "AcceptsPetitions",
-            "rid": "ri.ParticipationTarget.acceptsPetitions",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ParticipationTarget.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1633,18 +1772,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ParticipationTarget.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "electionCycleDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ElectionCycleDate",
-            "rid": "ri.ParticipationTarget.electionCycleDate",
             "status": {
               "type": "active"
             },
@@ -1687,36 +1814,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jurisdictionLevel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "JurisdictionLevel",
-            "rid": "ri.ParticipationTarget.jurisdictionLevel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "requiresIntroducingMember": {
+          "isAcceptingSubmissions": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "RequiresIntroducingMember",
-            "rid": "ri.ParticipationTarget.requiresIntroducingMember",
+            "displayName": "IsAcceptingSubmissions",
+            "rid": "ri.ParticipationTarget.isAcceptingSubmissions",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetId",
-            "rid": "ri.ParticipationTarget.targetId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ParticipationTarget.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationDeadline": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegistrationDeadline",
+            "rid": "ri.ParticipationTarget.registrationDeadline",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ParticipationTarget.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetJurisdiction": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetJurisdiction",
+            "rid": "ri.ParticipationTarget.targetJurisdiction",
             "status": {
               "type": "active"
             },
@@ -1769,7 +1920,7 @@
     "StatusTrack": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1782,7 +1933,7 @@
           "cardinality": "ONE",
           "displayName": "trackedSubmission",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SubmissionRecord.submission-tracked-by-status.StatusTrack",
+          "linkTypeRid": "ri.SubmissionRecord.submission-tracked-by.StatusTrack",
           "objectTypeApiName": "SubmissionRecord",
           "status": "ACTIVE"
         }
@@ -1791,8 +1942,8 @@
         "aliases": [],
         "apiName": "StatusTrack",
         "datasources": [],
-        "description": "A tracking record that monitors the lifecycle state of a submission through the governance pipeline, emitting state-machine transitions.",
-        "displayName": "Status Track (状況追跡)",
+        "description": "A tracking record that monitors the lifecycle state of a submission from draft through acknowledgment and beyond.",
+        "displayName": "状況追跡",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1801,6 +1952,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.StatusTrack.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1813,12 +1976,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "currentState": {
+          "currentStage": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CurrentState",
-            "rid": "ri.StatusTrack.currentState",
+            "displayName": "CurrentStage",
+            "rid": "ri.StatusTrack.currentStage",
             "status": {
               "type": "active"
             },
@@ -1873,6 +2036,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isTerminal": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsTerminal",
+            "rid": "ri.StatusTrack.isTerminal",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "lastTransitionAt": {
             "dataType": {
               "type": "timestamp"
@@ -1885,36 +2060,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "linkedSubmissionId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LinkedSubmissionId",
-            "rid": "ri.StatusTrack.linkedSubmissionId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.StatusTrack.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "previousState": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PreviousState",
-            "rid": "ri.StatusTrack.previousState",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "trackId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TrackId",
-            "rid": "ri.StatusTrack.trackId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.StatusTrack.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1967,7 +2130,7 @@
     "SubmissionRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1976,11 +2139,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "originatingDraft",
+          "apiName": "sourceDraft",
           "cardinality": "ONE",
-          "displayName": "originatingDraft",
+          "displayName": "sourceDraft",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.VoiceDraft.draft-originates-submission.SubmissionRecord",
+          "linkTypeRid": "ri.VoiceDraft.voice-draft-submitted-as.SubmissionRecord",
           "objectTypeApiName": "VoiceDraft",
           "status": "ACTIVE"
         },
@@ -1988,7 +2151,7 @@
           "apiName": "statusTracks",
           "cardinality": "MANY",
           "displayName": "statusTracks",
-          "linkTypeRid": "ri.SubmissionRecord.submission-tracked-by-status.StatusTrack",
+          "linkTypeRid": "ri.SubmissionRecord.submission-tracked-by.StatusTrack",
           "objectTypeApiName": "StatusTrack",
           "status": "ACTIVE"
         }
@@ -1997,8 +2160,8 @@
         "aliases": [],
         "apiName": "SubmissionRecord",
         "datasources": [],
-        "description": "An immutable record of a formally submitted petition or memorial, including submission metadata and acknowledgment tracking.",
-        "displayName": "Submission Record (提出記録)",
+        "description": "An immutable record of a voice draft that has been formally submitted to a governance organ.",
+        "displayName": "提出記録",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -2007,12 +2170,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "acknowledgmentReceived": {
+          "acknowledgmentCode": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "AcknowledgmentReceived",
-            "rid": "ri.SubmissionRecord.acknowledgmentReceived",
+            "displayName": "AcknowledgmentCode",
+            "rid": "ri.SubmissionRecord.acknowledgmentCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SubmissionRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2079,36 +2254,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "introducingMemberId": {
+          "isAcknowledged": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "IntroducingMemberId",
-            "rid": "ri.SubmissionRecord.introducingMemberId",
+            "displayName": "IsAcknowledged",
+            "rid": "ri.SubmissionRecord.isAcknowledged",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceDraftId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceDraftId",
-            "rid": "ri.SubmissionRecord.sourceDraftId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SubmissionRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "submissionChannel": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SubmissionChannel",
-            "rid": "ri.SubmissionRecord.submissionChannel",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SubmissionRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2133,6 +2308,18 @@
             },
             "displayName": "SubmittedAt",
             "rid": "ri.SubmissionRecord.submittedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetOrgan": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetOrgan",
+            "rid": "ri.SubmissionRecord.targetOrgan",
             "status": {
               "type": "active"
             },
@@ -2173,7 +2360,7 @@
     "VoiceDraft": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2182,11 +2369,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "submissions",
+          "apiName": "submissionRecords",
           "cardinality": "MANY",
-          "displayName": "submissions",
-          "linkTypeRid": "ri.VoiceDraft.draft-originates-submission.SubmissionRecord",
+          "displayName": "submissionRecords",
+          "linkTypeRid": "ri.VoiceDraft.voice-draft-submitted-as.SubmissionRecord",
           "objectTypeApiName": "SubmissionRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "matchSource",
+          "cardinality": "ONE",
+          "displayName": "matchSource",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ParticipationMatch.participation-match-for-draft.VoiceDraft",
+          "objectTypeApiName": "ParticipationMatch",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.moushibumi-civic-participation-to-repository-anchor.VoiceDraft",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.moushibumi-civic-participation-to-canonical-parent.VoiceDraft",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -2194,8 +2408,8 @@
         "aliases": [],
         "apiName": "VoiceDraft",
         "datasources": [],
-        "description": "A citizen-authored draft of a petition (請願書) or memorial (陳情) prepared for submission to a legislative body.",
-        "displayName": "Voice Draft (声草稿)",
+        "description": "A citizen-authored draft of a petition or comment intended for submission to a governance body.",
+        "displayName": "申文草稿",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -2204,6 +2418,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VoiceDraft.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2312,12 +2538,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetAssembly": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetAssembly",
-            "rid": "ri.VoiceDraft.targetAssembly",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VoiceDraft.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VoiceDraft.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2354,54 +2592,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "moushibumiCivicParticipationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "moushibumiCivicParticipationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.moushibumi-civic-participation-to-repository-anchor.VoiceDraft",
+          "objectTypeApiName": "VoiceDraft",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "moushibumiCivicParticipationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "moushibumiCivicParticipationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.moushibumi-civic-participation-to-canonical-parent.VoiceDraft",
+          "objectTypeApiName": "VoiceDraft",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiMoushibumi",
-    "description": "Ontology for citizen-initiated democratic participation channels — election information, petition drafting, and voice submission — governed by consent-bound, neutrality-enforced state-machine transiti",
-    "displayName": "Moushibumi Democratic-Participation Ontology",
+    "description": "Ontology for citizen-initiated democratic participation — voice drafts, submission records, participation sessions, and status tracking within the moushibumi concierge domain.",
+    "displayName": "申文 Democratic-Participation Concierge",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-moushibumi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

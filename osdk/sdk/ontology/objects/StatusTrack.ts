@@ -17,16 +17,17 @@ import type {
 
 export namespace StatusTrack {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentState'
+    | 'currentStage'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isTerminal'
     | 'lastTransitionAt'
-    | 'linkedSubmissionId'
-    | 'previousState'
-    | 'trackId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'transitionCount'
     | 'updatedAt'
     | 'validationDigest';
@@ -39,15 +40,21 @@ export namespace StatusTrack {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CurrentState'
+     *   display name: 'CurrentStage'
      */
-    readonly currentState: $PropType['string'] | undefined;
+    readonly currentStage: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,27 +82,27 @@ export namespace StatusTrack {
     /**
      *   property status: active
      *
+     *   display name: 'IsTerminal'
+     */
+    readonly isTerminal: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'LastTransitionAt'
      */
     readonly lastTransitionAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LinkedSubmissionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly linkedSubmissionId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PreviousState'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly previousState: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TrackId'
-     */
-    readonly trackId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,8 +151,8 @@ export interface StatusTrack extends $ObjectTypeDefinition {
     strictProps: StatusTrack.StrictProps;
     requiredProps: 'entityId';
     apiName: 'StatusTrack';
-    description: 'A tracking record that monitors the lifecycle state of a submission through the governance pipeline, emitting state-machine transitions.';
-    displayName: 'Status Track (状況追跡)';
+    description: 'A tracking record that monitors the lifecycle state of a submission from draft through acknowledgment and beyond.';
+    displayName: '状況追跡';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,10 +160,10 @@ export interface StatusTrack extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       trackedSubmission: $ObjectMetadata.Link<SubmissionRecord, false>;
@@ -168,15 +175,21 @@ export interface StatusTrack extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CurrentState'
+       *   display name: 'CurrentStage'
        */
-      currentState: $PropertyDef<'string', 'nullable', 'single'>;
+      currentStage: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,27 +217,27 @@ export interface StatusTrack extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsTerminal'
+       */
+      isTerminal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'LastTransitionAt'
        */
       lastTransitionAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LinkedSubmissionId'
+       *   display name: 'OntologyVerificationState'
        */
-      linkedSubmissionId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PreviousState'
+       *   display name: 'RepositoryAnchorId'
        */
-      previousState: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TrackId'
-       */
-      trackId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

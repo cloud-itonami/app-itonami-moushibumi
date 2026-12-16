@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-moushibumi
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.moushibumicivicparticipation.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-moushibumi")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 3197)
+    (:md/sha256 "aab57a27eede5ce481f65f74e6bba48212725fe38138208ba1af4e7b3213875a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 12754)
+    (:md/sha256 "f30ab3d633c006945c0e016021aa950fbc9dc92acf6300ffaa4cf9855fed785d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 5270)
+    (:md/sha256 "e19f0e7a69651f727f7bcf2167fe855592b3470e08f433357046540052238016"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "registry/VERIFICATION.md")
+    (:md/role :doc)
+    (:md/bytes 12578)
+    (:md/sha256 "acd28b57f450dc89681e1970edbef7eb89f94fa02d803741ef5bdd02f37ddd6f"))
+
+)

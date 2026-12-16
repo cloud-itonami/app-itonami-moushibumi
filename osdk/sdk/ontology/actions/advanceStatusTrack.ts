@@ -11,14 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace advanceStatusTrack {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    currentState: {
-      displayName: 'CurrentState';
+    currentStage: {
+      displayName: 'CurrentStage';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,34 +53,34 @@ export namespace advanceStatusTrack {
       nullable: false;
       type: 'string';
     };
+    isTerminal: {
+      displayName: 'IsTerminal';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     lastTransitionAt: {
       displayName: 'LastTransitionAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    linkedSubmissionId: {
-      displayName: 'LinkedSubmissionId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    previousState: {
-      displayName: 'PreviousState';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    trackId: {
-      displayName: 'TrackId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     transitionCount: {
       displayName: 'TransitionCount';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
     };
     updatedAt: {
@@ -92,12 +98,14 @@ export namespace advanceStatusTrack {
   };
 
   /**
-   * Record a state-machine transition on a StatusTrack, enforcing valid transition paths and incrementing the transition counter.
+   * Advances the status track to the next lifecycle stage for a tracked submission.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly currentState: ActionParam.PrimitiveType<'string'>;
+    readonly currentStage: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,15 +115,15 @@ export namespace advanceStatusTrack {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastTransitionAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isTerminal?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly linkedSubmissionId: ActionParam.PrimitiveType<'string'>;
+    readonly lastTransitionAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly previousState?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly trackId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly transitionCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly transitionCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace advanceStatusTrack {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a state-machine transition on a StatusTrack, enforcing valid transition paths and incrementing the transition counter.
+     * Advances the status track to the next lifecycle stage for a tracked submission.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: advanceStatusTrack.Params,
@@ -140,30 +148,31 @@ export namespace advanceStatusTrack {
 }
 
 /**
- * Record a state-machine transition on a StatusTrack, enforcing valid transition paths and incrementing the transition counter.
+ * Advances the status track to the next lifecycle stage for a tracked submission.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} currentState
+ * @param {ActionParam.PrimitiveType<"string">} currentStage
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastTransitionAt]
- * @param {ActionParam.PrimitiveType<"string">} linkedSubmissionId
- * @param {ActionParam.PrimitiveType<"string">} [previousState]
- * @param {ActionParam.PrimitiveType<"string">} trackId
- * @param {ActionParam.PrimitiveType<"integer">} [transitionCount]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isTerminal]
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastTransitionAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} transitionCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface advanceStatusTrack extends ActionDefinition<advanceStatusTrack.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'advanceStatusTrack';
-    description: 'Record a state-machine transition on a StatusTrack, enforcing valid transition paths and incrementing the transition counter.';
+    description: 'Advances the status track to the next lifecycle stage for a tracked submission.';
     displayName: 'Advance Status Track';
     modifiedEntities: {
       StatusTrack: {
