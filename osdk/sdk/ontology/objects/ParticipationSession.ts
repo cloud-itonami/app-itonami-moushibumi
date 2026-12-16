@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ParticipationTarget } from './ParticipationTarget.js';
-import type { ParticipationMatch } from './ParticipationMatch.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,32 +17,40 @@ import type {
 
 export namespace ParticipationSession {
   export type PropertyKeys =
-    | 'consentScope'
+    | 'canonicalTargetId'
+    | 'closesAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'memberDid'
-    | 'sessionChannel'
-    | 'sessionId'
-    | 'startedAt'
+    | 'ontologyVerificationState'
+    | 'opensAt'
+    | 'participantCapacity'
+    | 'repositoryAnchorId'
+    | 'sessionName'
+    | 'sessionType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly matches: ParticipationMatch.ObjectSet;
-    readonly targets: ParticipationTarget.ObjectSet;
+    readonly participationTargets: ParticipationTarget.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConsentScope'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consentScope: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClosesAt'
+     */
+    readonly closesAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +90,39 @@ export namespace ParticipationSession {
     /**
      *   property status: active
      *
-     *   display name: 'MemberDid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly memberDid: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionChannel'
+     *   display name: 'OpensAt'
      */
-    readonly sessionChannel: $PropType['string'] | undefined;
+    readonly opensAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'ParticipantCapacity'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly participantCapacity: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionName'
+     */
+    readonly sessionName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionType'
+     */
+    readonly sessionType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,8 +165,8 @@ export interface ParticipationSession extends $ObjectTypeDefinition {
     strictProps: ParticipationSession.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ParticipationSession';
-    description: 'A bounded session in which a consenting member engages with a participation channel, tracking session lifecycle and consent state.';
-    displayName: 'Participation Session (参加セッション)';
+    description: 'A time-bounded session in which a citizen participates in a governance process such as public comment or deliberation.';
+    displayName: '参加セッション';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,14 +174,13 @@ export interface ParticipationSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      matches: $ObjectMetadata.Link<ParticipationMatch, true>;
-      targets: $ObjectMetadata.Link<ParticipationTarget, true>;
+      participationTargets: $ObjectMetadata.Link<ParticipationTarget, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,9 +189,15 @@ export interface ParticipationSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConsentScope'
+       *   display name: 'CanonicalTargetId'
        */
-      consentScope: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClosesAt'
+       */
+      closesAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +237,39 @@ export interface ParticipationSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MemberDid'
+       *   display name: 'OntologyVerificationState'
        */
-      memberDid: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionChannel'
+       *   display name: 'OpensAt'
        */
-      sessionChannel: $PropertyDef<'string', 'nullable', 'single'>;
+      opensAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'ParticipantCapacity'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      participantCapacity: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionName'
+       */
+      sessionName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionType'
+       */
+      sessionType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

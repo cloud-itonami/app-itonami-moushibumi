@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computeParticipationMatch {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    computedAt: {
+      displayName: 'ComputedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,20 +53,14 @@ export namespace computeParticipationMatch {
       nullable: false;
       type: 'string';
     };
-    isEligible: {
-      displayName: 'IsEligible';
+    isActionable: {
+      displayName: 'IsActionable';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    matchedAt: {
-      displayName: 'MatchedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    matchId: {
-      displayName: 'MatchId';
+    matchReason: {
+      displayName: 'MatchReason';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -62,19 +68,19 @@ export namespace computeParticipationMatch {
     matchScore: {
       displayName: 'MatchScore';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
-    sessionId: {
-      displayName: 'SessionId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    targetId: {
-      displayName: 'TargetId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,9 +98,13 @@ export namespace computeParticipationMatch {
   };
 
   /**
-   * Evaluate eligibility and compatibility between a ParticipationSession and a ParticipationTarget, producing a match record with score and eligibility flag.
+   * Computes a relevance match between a voice draft and eligible participation targets.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly computedAt: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -105,17 +115,15 @@ export namespace computeParticipationMatch {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEligible?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActionable?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly matchedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly matchReason: ActionParam.PrimitiveType<'string'>;
 
-    readonly matchId: ActionParam.PrimitiveType<'string'>;
+    readonly matchScore: ActionParam.PrimitiveType<'double'>;
 
-    readonly matchScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sessionId: ActionParam.PrimitiveType<'string'>;
-
-    readonly targetId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace computeParticipationMatch {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Evaluate eligibility and compatibility between a ParticipationSession and a ParticipationTarget, producing a match record with score and eligibility flag.
+     * Computes a relevance match between a voice draft and eligible participation targets.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computeParticipationMatch.Params,
@@ -140,30 +148,31 @@ export namespace computeParticipationMatch {
 }
 
 /**
- * Evaluate eligibility and compatibility between a ParticipationSession and a ParticipationTarget, producing a match record with score and eligibility flag.
+ * Computes a relevance match between a voice draft and eligible participation targets.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} computedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isEligible]
- * @param {ActionParam.PrimitiveType<"timestamp">} [matchedAt]
- * @param {ActionParam.PrimitiveType<"string">} matchId
- * @param {ActionParam.PrimitiveType<"double">} [matchScore]
- * @param {ActionParam.PrimitiveType<"string">} sessionId
- * @param {ActionParam.PrimitiveType<"string">} targetId
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActionable]
+ * @param {ActionParam.PrimitiveType<"string">} matchReason
+ * @param {ActionParam.PrimitiveType<"double">} matchScore
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface computeParticipationMatch extends ActionDefinition<computeParticipationMatch.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeParticipationMatch';
-    description: 'Evaluate eligibility and compatibility between a ParticipationSession and a ParticipationTarget, producing a match record with score and eligibility flag.';
+    description: 'Computes a relevance match between a voice draft and eligible participation targets.';
     displayName: 'Compute Participation Match';
     modifiedEntities: {
       ParticipationMatch: {

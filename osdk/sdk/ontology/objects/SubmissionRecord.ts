@@ -18,22 +18,24 @@ import type {
 
 export namespace SubmissionRecord {
   export type PropertyKeys =
-    | 'acknowledgmentReceived'
+    | 'acknowledgmentCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'introducingMemberId'
-    | 'sourceDraftId'
-    | 'submissionChannel'
+    | 'isAcknowledged'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'submissionId'
     | 'submittedAt'
+    | 'targetOrgan'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly originatingDraft: $SingleLinkAccessor<VoiceDraft>;
+    readonly sourceDraft: $SingleLinkAccessor<VoiceDraft>;
     readonly statusTracks: StatusTrack.ObjectSet;
   }
 
@@ -41,9 +43,15 @@ export namespace SubmissionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'AcknowledgmentReceived'
+     *   display name: 'AcknowledgmentCode'
      */
-    readonly acknowledgmentReceived: $PropType['boolean'] | undefined;
+    readonly acknowledgmentCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,21 +85,21 @@ export namespace SubmissionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IntroducingMemberId'
+     *   display name: 'IsAcknowledged'
      */
-    readonly introducingMemberId: $PropType['string'] | undefined;
+    readonly isAcknowledged: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceDraftId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceDraftId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmissionChannel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly submissionChannel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,6 +112,12 @@ export namespace SubmissionRecord {
      *   display name: 'SubmittedAt'
      */
     readonly submittedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetOrgan'
+     */
+    readonly targetOrgan: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,8 +160,8 @@ export interface SubmissionRecord extends $ObjectTypeDefinition {
     strictProps: SubmissionRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SubmissionRecord';
-    description: 'An immutable record of a formally submitted petition or memorial, including submission metadata and acknowledgment tracking.';
-    displayName: 'Submission Record (提出記録)';
+    description: 'An immutable record of a voice draft that has been formally submitted to a governance organ.';
+    displayName: '提出記録';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,13 +169,13 @@ export interface SubmissionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      originatingDraft: $ObjectMetadata.Link<VoiceDraft, false>;
+      sourceDraft: $ObjectMetadata.Link<VoiceDraft, false>;
       statusTracks: $ObjectMetadata.Link<StatusTrack, true>;
     };
     pluralDisplayName: '';
@@ -171,9 +185,15 @@ export interface SubmissionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AcknowledgmentReceived'
+       *   display name: 'AcknowledgmentCode'
        */
-      acknowledgmentReceived: $PropertyDef<'boolean', 'nullable', 'single'>;
+      acknowledgmentCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,21 +227,21 @@ export interface SubmissionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntroducingMemberId'
+       *   display name: 'IsAcknowledged'
        */
-      introducingMemberId: $PropertyDef<'string', 'nullable', 'single'>;
+      isAcknowledged: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceDraftId'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceDraftId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmissionChannel'
+       *   display name: 'RepositoryAnchorId'
        */
-      submissionChannel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,6 +254,12 @@ export interface SubmissionRecord extends $ObjectTypeDefinition {
        *   display name: 'SubmittedAt'
        */
       submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetOrgan'
+       */
+      targetOrgan: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

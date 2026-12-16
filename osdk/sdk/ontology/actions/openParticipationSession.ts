@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace openParticipationSession {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    consentScope: {
-      displayName: 'ConsentScope';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    closesAt: {
+      displayName: 'ClosesAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,29 +59,41 @@ export namespace openParticipationSession {
       nullable: true;
       type: 'boolean';
     };
-    memberDid: {
-      displayName: 'MemberDid';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sessionChannel: {
-      displayName: 'SessionChannel';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sessionId: {
-      displayName: 'SessionId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    startedAt: {
-      displayName: 'StartedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    opensAt: {
+      displayName: 'OpensAt';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
+    };
+    participantCapacity: {
+      displayName: 'ParticipantCapacity';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sessionName: {
+      displayName: 'SessionName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    sessionType: {
+      displayName: 'SessionType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,10 +110,12 @@ export namespace openParticipationSession {
   };
 
   /**
-   * Begin a new participation session for a member, binding consent scope and channel type before any draft or submission activity.
+   * Opens a participation session for citizen engagement with a governance target.
    */
   export interface Params {
-    readonly consentScope?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly closesAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,13 +129,17 @@ export namespace openParticipationSession {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly memberDid: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sessionChannel: ActionParam.PrimitiveType<'string'>;
+    readonly opensAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly sessionId: ActionParam.PrimitiveType<'string'>;
+    readonly participantCapacity?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sessionName: ActionParam.PrimitiveType<'string'>;
+
+    readonly sessionType: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace openParticipationSession {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Begin a new participation session for a member, binding consent scope and channel type before any draft or submission activity.
+     * Opens a participation session for citizen engagement with a governance target.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: openParticipationSession.Params,
@@ -140,30 +164,33 @@ export namespace openParticipationSession {
 }
 
 /**
- * Begin a new participation session for a member, binding consent scope and channel type before any draft or submission activity.
+ * Opens a participation session for citizen engagement with a governance target.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [consentScope]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [closesAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} memberDid
- * @param {ActionParam.PrimitiveType<"string">} sessionChannel
- * @param {ActionParam.PrimitiveType<"string">} sessionId
- * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} opensAt
+ * @param {ActionParam.PrimitiveType<"integer">} [participantCapacity]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sessionName
+ * @param {ActionParam.PrimitiveType<"string">} sessionType
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface openParticipationSession extends ActionDefinition<openParticipationSession.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'openParticipationSession';
-    description: 'Begin a new participation session for a member, binding consent scope and channel type before any draft or submission activity.';
+    description: 'Opens a participation session for citizen engagement with a governance target.';
     displayName: 'Open Participation Session';
     modifiedEntities: {
       ParticipationSession: {

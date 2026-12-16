@@ -2,6 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SubmissionRecord } from './SubmissionRecord.js';
+import type { ParticipationMatch } from './ParticipationMatch.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,6 +20,7 @@ import type {
 
 export namespace VoiceDraft {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'draftBody'
     | 'draftStatus'
@@ -26,15 +30,25 @@ export namespace VoiceDraft {
     | 'executionMode'
     | 'governanceStatus'
     | 'isConsentGranted'
-    | 'targetAssembly'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly submissions: SubmissionRecord.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly matchSource: $SingleLinkAccessor<ParticipationMatch>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly submissionRecords: SubmissionRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +106,15 @@ export namespace VoiceDraft {
     /**
      *   property status: active
      *
-     *   display name: 'TargetAssembly'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly targetAssembly: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +157,8 @@ export interface VoiceDraft extends $ObjectTypeDefinition {
     strictProps: VoiceDraft.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VoiceDraft';
-    description: 'A citizen-authored draft of a petition (請願書) or memorial (陳情) prepared for submission to a legislative body.';
-    displayName: 'Voice Draft (声草稿)';
+    description: 'A citizen-authored draft of a petition or comment intended for submission to a governance body.';
+    displayName: '申文草稿';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +166,27 @@ export interface VoiceDraft extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      submissions: $ObjectMetadata.Link<SubmissionRecord, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      matchSource: $ObjectMetadata.Link<ParticipationMatch, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      submissionRecords: $ObjectMetadata.Link<SubmissionRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +244,15 @@ export interface VoiceDraft extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TargetAssembly'
+       *   display name: 'OntologyVerificationState'
        */
-      targetAssembly: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

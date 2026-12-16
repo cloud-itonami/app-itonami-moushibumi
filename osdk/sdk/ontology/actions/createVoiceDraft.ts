@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace createVoiceDraft {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -26,7 +32,7 @@ export namespace createVoiceDraft {
     draftStatus: {
       displayName: 'DraftStatus';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     draftTitle: {
@@ -65,10 +71,16 @@ export namespace createVoiceDraft {
       nullable: true;
       type: 'boolean';
     };
-    targetAssembly: {
-      displayName: 'TargetAssembly';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,14 +98,16 @@ export namespace createVoiceDraft {
   };
 
   /**
-   * Initiate a new petition or memorial draft under an active ParticipationSession, enforcing consent-scope validation before creation.
+   * Creates a new voice draft for a citizen to compose their petition or comment.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly draftBody: ActionParam.PrimitiveType<'string'>;
 
-    readonly draftStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly draftStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly draftTitle: ActionParam.PrimitiveType<'string'>;
 
@@ -107,7 +121,9 @@ export namespace createVoiceDraft {
 
     readonly isConsentGranted?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly targetAssembly: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace createVoiceDraft {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiate a new petition or memorial draft under an active ParticipationSession, enforcing consent-scope validation before creation.
+     * Creates a new voice draft for a citizen to compose their petition or comment.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: createVoiceDraft.Params,
@@ -132,29 +148,31 @@ export namespace createVoiceDraft {
 }
 
 /**
- * Initiate a new petition or memorial draft under an active ParticipationSession, enforcing consent-scope validation before creation.
+ * Creates a new voice draft for a citizen to compose their petition or comment.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} draftBody
- * @param {ActionParam.PrimitiveType<"string">} [draftStatus]
+ * @param {ActionParam.PrimitiveType<"string">} draftStatus
  * @param {ActionParam.PrimitiveType<"string">} draftTitle
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isConsentGranted]
- * @param {ActionParam.PrimitiveType<"string">} targetAssembly
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface createVoiceDraft extends ActionDefinition<createVoiceDraft.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'createVoiceDraft';
-    description: 'Initiate a new petition or memorial draft under an active ParticipationSession, enforcing consent-scope validation before creation.';
+    description: 'Creates a new voice draft for a citizen to compose their petition or comment.';
     displayName: 'Create Voice Draft';
     modifiedEntities: {
       VoiceDraft: {

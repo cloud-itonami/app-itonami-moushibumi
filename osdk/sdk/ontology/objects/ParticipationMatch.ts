@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ParticipationSession } from './ParticipationSession.js';
 import type { ParticipationTarget } from './ParticipationTarget.js';
+import type { VoiceDraft } from './VoiceDraft.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +18,39 @@ import type {
 
 export namespace ParticipationMatch {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'computedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEligible'
-    | 'matchedAt'
-    | 'matchId'
+    | 'isActionable'
+    | 'matchReason'
     | 'matchScore'
-    | 'sessionId'
-    | 'targetId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly matchedSession: $SingleLinkAccessor<ParticipationSession>;
-    readonly targets: ParticipationTarget.ObjectSet;
+    readonly matchedDrafts: VoiceDraft.ObjectSet;
+    readonly matchedTargets: ParticipationTarget.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComputedAt'
+     */
+    readonly computedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -71,21 +84,15 @@ export namespace ParticipationMatch {
     /**
      *   property status: active
      *
-     *   display name: 'IsEligible'
+     *   display name: 'IsActionable'
      */
-    readonly isEligible: $PropType['boolean'] | undefined;
+    readonly isActionable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MatchedAt'
+     *   display name: 'MatchReason'
      */
-    readonly matchedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'MatchId'
-     */
-    readonly matchId: $PropType['string'] | undefined;
+    readonly matchReason: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,15 +102,15 @@ export namespace ParticipationMatch {
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,8 +153,8 @@ export interface ParticipationMatch extends $ObjectTypeDefinition {
     strictProps: ParticipationMatch.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ParticipationMatch';
-    description: "A matching record that associates a member's participation session with an eligible participation target based on jurisdiction, consent scope, and channel rules.";
-    displayName: 'Participation Match (参加適合)';
+    description: "A computed association between a citizen's voice draft and a suitable participation target or session.";
+    displayName: '参加マッチ';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +162,31 @@ export interface ParticipationMatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      matchedSession: $ObjectMetadata.Link<ParticipationSession, false>;
-      targets: $ObjectMetadata.Link<ParticipationTarget, true>;
+      matchedDrafts: $ObjectMetadata.Link<VoiceDraft, true>;
+      matchedTargets: $ObjectMetadata.Link<ParticipationTarget, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComputedAt'
+       */
+      computedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,21 +220,15 @@ export interface ParticipationMatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEligible'
+       *   display name: 'IsActionable'
        */
-      isEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActionable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MatchedAt'
+       *   display name: 'MatchReason'
        */
-      matchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'MatchId'
-       */
-      matchId: $PropertyDef<'string', 'nullable', 'single'>;
+      matchReason: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,15 +238,15 @@ export interface ParticipationMatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'OntologyVerificationState'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetId'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
